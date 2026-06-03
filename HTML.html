@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium 3D Car Showroom</title>
+
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="Style.css">
+
+    <!-- Three.js Library & Dependencies -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+    <nav class="navbar glass">
+        <div class="nav-brand">
+            <ion-icon name="car-sport"></ion-icon>
+            ELEVATE <span>MOTORS</span>
+        </div>
+
+        <ul class="nav-menu">
+            <li><a href="#" class="active" onclick="showSection('showroom')">Showroom</a></li>
+            <li><a href="#" onclick="showSection('models')">Models</a></li>
+            <li><a href="#">Innovation</a></li>
+            <li><a href="#">Configure</a></li>
+        </ul>
+
+        <div class="nav-profile">
+            <ion-icon name="search-outline" style="font-size: 22px; cursor: pointer;"></ion-icon>
+            <ion-icon name="menu-outline" style="font-size: 26px; cursor: pointer; display: none;"
+                class="mobile-menu"></ion-icon>
+            <img src="https://tse3.mm.bing.net/th/id/OIP.0WGTjRuhc8hFijDJ9KQ7KgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
+                class="profile-img" alt="User Profile">
+        </div>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <aside class="sidebar glass">
+        <div class="sidebar-icon active" title="Dashboard">
+            <ion-icon name="grid-outline"></ion-icon>
+        </div>
+        <div class="sidebar-icon" title="Virtual 360">
+            <ion-icon name="scan-outline"></ion-icon>
+        </div>
+        <div class="sidebar-icon" title="Performance">
+            <ion-icon name="speedometer-outline"></ion-icon>
+        </div>
+        <div class="sidebar-icon" title="Saved Configs">
+            <ion-icon name="heart-outline"></ion-icon>
+        </div>
+        <div class="sidebar-icon" style="margin-top: auto; margin-bottom: 20px;" title="Settings">
+            <ion-icon name="settings-outline"></ion-icon>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Hero Parallax Section -->
+        <section class="hero-parallax glass">
+            <div class="hero-content">
+                <h1 class="hero-title">Phantom Elegance</h1>
+                <p class="hero-subtitle">Rolls Royce Bespoke Experience</p>
+                <button class="hero-cta">Step Inside</button>
+            </div>
+        </section>
+
+        <!-- 360 Viewer Section -->
+        <section class="viewer-section">
+
+            <!-- 3D Canvas Container -->
+            <div class="viewer-container glass">
+                <div id="loader" class="glass">
+                    <div class="spinner"></div>
+                    <p
+                        style="text-transform: uppercase; letter-spacing: 2px; font-size: 12px; color: var(--text-muted)">
+                        Loading 3D Engine...</p>
+                </div>
+
+                <div class="viewer-label glass">
+                    <ion-icon name="sync-outline"></ion-icon>
+                    Rolls Royce 360° Interior
+                </div>
+
+                <div id="canvas-360"></div>
+            </div>
+
+            <!-- Configuration Dashboard (Unique Dashboard) -->
+            <aside class="config-panel glass">
+                <div class="config-header">
+                    <h3>Rolls Royce Phantom</h3>
+                    <p>The Pinnacle of Luxury</p>
+                </div>
+
+                <div class="config-group">
+                    <h4>Bespoke Features</h4>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                        <li style="display: flex; align-items: center; gap: 10px;"><ion-icon name="star"
+                                style="color:var(--accent-red);"></ion-icon> Starlight Headliner</li>
+                        <li style="display: flex; align-items: center; gap: 10px;"><ion-icon name="diamond"
+                                style="color:var(--accent-red);"></ion-icon> Hand-crafted Veneer</li>
+                        <li style="display: flex; align-items: center; gap: 10px;"><ion-icon name="layers"
+                                style="color:var(--accent-red);"></ion-icon> Bespoke Audio System</li>
+                        <li style="display: flex; align-items: center; gap: 10px;"><ion-icon name="color-palette"
+                                style="color:var(--accent-red);"></ion-icon> Arctic White Leather</li>
+                    </ul>
+                </div>
+
+                <div class="config-group">
+                    <h4>Craftsmanship</h4>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">500<span>+</span></div>
+                            <div class="stat-label">Hours Built</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">44<span>k</span></div>
+                            <div class="stat-label">Colors</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <div class="price">₹4,10,00,000</div>
+                    <button class="btn-primary">Reserve Commission</button>
+                </div>
+            </aside>
+
+        </section>
+
+    </main>
+
+    <!-- Models Selection Section -->
+    <section id="models-section" class="models-section glass">
+        <div class="models-header">
+            <div>
+                <h2 style="font-size: 48px; font-weight: 800; text-transform: uppercase;">Discover <span>Models</span>
+                </h2>
+                <p style="color: var(--text-muted); letter-spacing: 2px;">SELECT A MASTERPIECE TO EXPLORE</p>
+            </div>
+            <ion-icon name="close-outline" class="close-models" onclick="showSection('showroom')"></ion-icon>
+        </div>
+
+        <div class="models-grid">
+            <!-- Rolls Royce -->
+            <div class="model-card" onclick="selectModel('rolls')">
+                <div id="rr-thumb" class="model-card-bg"></div>
+                <div class="model-card-overlay">
+                    <div class="model-card-brand">Rolls Royce</div>
+                    <div class="model-card-name">Phantom</div>
+                    <div class="model-card-details">
+                        <span>V12 Engine</span>
+                        <span>Bespoke Luxury</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BMW -->
+            <div class="model-card" onclick="selectModel('bmw')">
+                <div id="bmw-thumb" class="model-card-bg"></div>
+                <div class="model-card-overlay">
+                    <div class="model-card-brand">BMW</div>
+                    <div class="model-card-name">The i7</div>
+                    <div class="model-card-details">
+                        <span>Electric</span>
+                        <span>Theater Screen</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mercedes -->
+            <div class="model-card" onclick="selectModel('benz')">
+                <div id="benz-thumb" class="model-card-bg"></div>
+                <div class="model-card-overlay">
+                    <div class="model-card-brand">Mercedes-Benz</div>
+                    <div class="model-card-name">EQS Sedan</div>
+                    <div class="model-card-details">
+                        <span>Electric</span>
+                        <span>Hyperscreen</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+1
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <!-- Texture Data (Base64) -->
+    <script src="texture_data.js"></script>
+
+    <!-- Custom Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>
